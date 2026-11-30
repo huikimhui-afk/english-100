@@ -91,7 +91,7 @@ h2{font:700 clamp(26px,3.4vw,34px)/1.15 "Noto Sans KR",sans-serif;letter-spacing
 .dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
 .dot.ok{background:var(--mint)}.dot.at{background:var(--tg)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.done{background:var(--tg2);border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+.donebox{background:var(--tg2);border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
 .pat{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:10px 14px}
 .pat b{font-size:19px;color:var(--ink)}
 .pat span{font-size:14px;color:var(--mute)}
@@ -252,7 +252,7 @@ function render(){
     h+=`<div class="tools voices"><label>A 목소리 <select data-voice="A">${opt(bv.A)}</select></label><label>B 목소리 <select data-voice="B">${opt(bv.B)}</select></label></div>`}
   if(mode==='listen')h+=viewListen(f);else if(mode==='shadow')h+=viewShadow();else h+=viewDrill();
   const last=step===st.length-1;
-  h+=`<div class="done"><div>${S.done[day]?'<b>완료한 날이에요.</b> 언제든 다시 연습할 수 있어요.':last?'<b>마지막 단계예요.</b> 다 했으면 오늘을 완료로 표시하세요.':'<b>순서대로 진행하세요.</b> 듣기 → 따라하기 → 표현 응용'}</div>
+  h+=`<div class="donebox"><div>${S.done[day]?'<b>완료한 날이에요.</b> 언제든 다시 연습할 수 있어요.':last?'<b>마지막 단계예요.</b> 다 했으면 오늘을 완료로 표시하세요.':'<b>순서대로 진행하세요.</b> 듣기 → 따라하기 → 표현 응용'}</div>
     <div class="row">${last?`<button class="btn tg" id="finish">${S.done[day]?'완료 취소':'오늘 완료'}</button>`:`<button class="btn pri" data-step="${step+1}">다음 단계</button>`}</div></div>`;
   if(hasRec()){const [t,off]=dlText();h+=`<div class="row dlrow"><button class="btn" id="dl" ${off?'disabled':''}>${t}</button></div>`}
   h+=`<p class="note">${hasRec()?'음성은 원어민 AI 목소리(A: Ava, B: Andrew)예요. 전체 다운로드를 해 두면 인터넷 없이도 들을 수 있어요. 한 번 들은 문장은 자동으로 저장돼요.':'음성은 아이폰의 영어 음성으로 재생돼요. 위 ‘A·B 목소리’에서 바꿀 수 있어요.'} 진도는 이 휴대폰에 저장돼요.</p>`;
