@@ -164,7 +164,7 @@ function pickVoices(){
   bv={A,B}}
 function say(text,sp){
   if(!('speechSynthesis' in window))return Promise.reject({code:'unavailable'});
-  if(!bv)pickVoices();
+  if(!goodVs.length)pickVoices();
   return new Promise((res,rej)=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;
     if(bv[sp])u.voice=bv[sp];if(sp==='B'&&bv.A===bv.B)u.pitch=1.25;u.onend=res;u.onerror=rej;speechSynthesis.speak(u)})}
 function hush(){stopTok++;try{speechSynthesis.cancel()}catch(e){}}
@@ -204,7 +204,7 @@ function render(){
   h+=`<div class="tools"><span class="seg" aria-label="속도">${[[0.8,'천천히'],[1,'보통']].map(r=>`<button data-rate="${r[0]}" class="${rate===r[0]?'on':''}">${r[1]}</button>`).join('')}</span>`;
   h+=`<span class="seg" aria-label="가리기">${['전체 보기','첫 글자만','한국어만'].map((t,i)=>`<button data-hint="${i}" class="${hint===i?'on':''}">${t}</button>`).join('')}</span><button class="btn" data-ko="1" aria-pressed="${showKo}">${showKo?'한국어 숨기기':'한국어 보기'}</button>`;
   h+=`</div>`;
-  if(!bv&&'speechSynthesis' in window)pickVoices();
+  if(!goodVs.length&&'speechSynthesis' in window)pickVoices();
   if(goodVs.length){const opt=sel=>goodVs.map(v=>`<option value="${esc(v.voiceURI)}" ${sel===v?'selected':''}>${esc(vlabel(v))}</option>`).join('');
     h+=`<div class="tools voices"><label>A 목소리 <select data-voice="A">${opt(bv.A)}</select></label><label>B 목소리 <select data-voice="B">${opt(bv.B)}</select></label></div>`}
   if(mode==='listen')h+=viewListen(f);else if(mode==='shadow')h+=viewShadow();else h+=viewDrill();
@@ -270,7 +270,9 @@ $('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   }});
 $('#main').addEventListener('click',e=>{const li=e.target.closest('.exs li');if(li){hush();idx=+li.dataset.j;render();return}const bub=e.target.closest('.bub');if(!bub||e.target.closest('button'))return;const l=L[+bub.dataset.n-1],x=l.lines[+bub.dataset.i];hush();say(x[1],x[0]).catch(()=>{})});
 function markMastered(){L.forEach(l=>{const all=l.lines.every((_,i)=>S.known[l.n+'-'+i]);if(all)S.mastered[l.n]=1;else delete S.mastered[l.n]})}
-if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{const had=goodVs.length;pickVoices();if(!had&&goodVs.length&&L.length)render()};
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{const n=goodVs.length;pickVoices();if(goodVs.length!==n&&L.length)render()};
+/* iPhone often reports its voices late and may never fire voiceschanged: keep checking for a few seconds */
+if('speechSynthesis' in window){let k=0;const iv=setInterval(()=>{k++;const n=goodVs.length;pickVoices();if(goodVs.length!==n&&L.length)render();if((goodVs.length&&k>4)||k>40)clearInterval(iv)},250)}
 
 loadLocal();
 fetch('lessons.json').then(r=>r.json()).then(d=>{L=d;day=curDay();const f=info(day);step=0;hint=f.dw===5?1:0;render()})
