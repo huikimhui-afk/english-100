@@ -255,7 +255,7 @@ function render(){
   h+=`<div class="donebox"><div>${S.done[day]?'<b>완료한 날이에요.</b> 언제든 다시 연습할 수 있어요.':last?'<b>마지막 단계예요.</b> 다 했으면 오늘을 완료로 표시하세요.':'<b>순서대로 진행하세요.</b> 듣기 → 따라하기 → 표현 응용'}</div>
     <div class="row">${last?`<button class="btn tg" id="finish">${S.done[day]?'완료 취소':'오늘 완료'}</button>`:`<button class="btn pri" data-step="${step+1}">다음 단계</button>`}</div></div>`;
   if(hasRec()){const [t,off]=dlText();h+=`<div class="row dlrow"><button class="btn" id="dl" ${off?'disabled':''}>${t}</button></div>`}
-  h+=`<p class="note">${hasRec()?'음성은 원어민 AI 목소리(A: Ava, B: Andrew)예요. 전체 다운로드를 해 두면 인터넷 없이도 들을 수 있어요. 한 번 들은 문장은 자동으로 저장돼요.':'음성은 아이폰의 영어 음성으로 재생돼요. 위 ‘A·B 목소리’에서 바꿀 수 있어요.'} 진도는 이 휴대폰에 저장돼요.</p>`;
+  h+=`<p class="note">${hasRec()?'음성은 원어민 AI 목소리(A: Ava, B: Andrew)예요. 전체 다운로드를 해 두면 인터넷 없이도 들을 수 있어요. 한 번 들은 문장은 자동으로 저장돼요.':'음성은 아이폰의 영어 음성으로 재생돼요. 위 ‘A·B 목소리’에서 바꿀 수 있어요.'} 진도는 이 휴대폰에 저장돼요. <span style="opacity:.6">· 버전 11.30-7</span></p>`;
   $('#main').innerHTML=h;
 }
 function viewListen(f){
