@@ -99,6 +99,7 @@ h2{font:700 clamp(26px,3.4vw,34px)/1.15 "Noto Sans KR",sans-serif;letter-spacing
 .exs li{cursor:pointer;color:var(--mute);padding:4px 0}
 .exs li.on{color:var(--ink);font-weight:500}
 .exs li small{display:block;font-size:13px}
+.dlrow{margin-top:24px}
 .note{font-size:13px;color:var(--mute);margin-top:28px}
 .empty{padding:40px 0;color:var(--mute)}
 @media(max-width:860px){.bandin{grid-template-columns:minmax(0,1fr);gap:20px}}
@@ -166,12 +167,41 @@ function pickVoices(){
 let AM={},pend=null;const player=new Audio();player.preload='auto';
 fetch('audio.json').then(r=>r.ok?r.json():{}).then(m=>{AM=m||{};if(L.length)render()}).catch(()=>{});
 const hasRec=()=>Object.keys(AM).length>0;
-function playRec(file){return new Promise((res,rej)=>{
-  if(pend)pend.rej({code:'stopped'});pend={rej};
-  const done=f=>e=>{player.onended=player.onerror=null;pend=null;f(e)};
-  player.onended=done(res);player.onerror=done(()=>rej({code:'file'}));
-  player.src='audio/'+file+'.mp3';player.playbackRate=rate;player.preservesPitch=true;player.webkitPreservesPitch=true;
-  const p=player.play();if(p&&p.catch)p.catch(done(e=>rej({code:'blocked',e})))})}
+/* offline: mp3s are kept in their own cache (filled by the download button, or as each sentence is heard) */
+const AC='e100-audio',aurl=f=>'audio/'+f+'.mp3';let saved=new Set(),dl=null,unlocked=false,lastURL=null;
+const allFiles=()=>[...new Set(Object.values(AM))];
+if('caches' in window)caches.open(AC).then(c=>c.keys()).then(ks=>{ks.forEach(r=>{const m=r.url.match(/audio\/([0-9a-f]+)\.mp3/);if(m)saved.add(m[1])});dlLabel()}).catch(()=>{});
+async function getAudio(f){
+  try{const c=await caches.open(AC),m=await c.match(aurl(f));if(m)return await m.blob();
+    const r=await fetch(aurl(f));if(!r.ok)throw 0;const b=await r.clone().blob();c.put(aurl(f),r).then(()=>{saved.add(f);dlLabel()}).catch(()=>{});return b}
+  catch(e){const r=await fetch(aurl(f));if(!r.ok)throw 0;return r.blob()}}
+/* iPhone only lets a page play sound after a tap: play a tiny silent clip on the first tap so later (async) plays are allowed */
+function silent(){const n=800,b=new Uint8Array(44+n),d=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,k)=>b[o+k]=c.charCodeAt(0));
+  w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);b.fill(128,44);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+addEventListener('touchend',unlock,true);addEventListener('click',unlock,true);
+function unlock(){if(unlocked)return;unlocked=true;try{player.src=silent();const p=player.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function playRec(file){
+  if(pend)pend.rej({code:'stopped'});
+  return new Promise((res,rej)=>{const me={rej};pend=me;
+    const done=f=>e=>{player.onended=player.onerror=null;if(pend===me)pend=null;f(e)};
+    getAudio(file).then(b=>{if(pend!==me)return;
+      if(lastURL)URL.revokeObjectURL(lastURL);lastURL=URL.createObjectURL(b);
+      player.onended=done(res);player.onerror=done(()=>rej({code:'file'}));
+      player.src=lastURL;player.playbackRate=rate;player.preservesPitch=true;player.webkitPreservesPitch=true;
+      const p=player.play();if(p&&p.catch)p.catch(done(e=>rej({code:'blocked',e})))
+    }).catch(()=>{if(pend===me){pend=null;rej({code:'file'})}})})}
+function dlText(){const all=allFiles(),n=all.filter(f=>saved.has(f)).length,t=all.length;
+  if(t&&n>=t)return['✓ 음성 '+t+'개 저장됨 · 인터넷 없이 들을 수 있어요',false];
+  if(dl)return['다운로드 중… '+n+'/'+t+' (화면을 켜 두세요)',true];
+  return['⬇ 음성 전체 다운로드 (약 16MB)'+(n?' · '+n+'/'+t+' 저장됨':''),false]}
+function dlLabel(){const b=$('#dl');if(!b)return;const [t,off]=dlText();b.textContent=t;b.disabled=off}
+async function downloadAll(){if(dl||!('caches' in window))return;dl=true;dlLabel();
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+  const c=await caches.open(AC),q=allFiles().filter(f=>!saved.has(f));let fail=0;
+  await Promise.all(Array.from({length:6},async()=>{while(q.length){const f=q.shift();
+    try{const r=await fetch(aurl(f));if(!r.ok)throw 0;await c.put(aurl(f),r);saved.add(f)}catch(e){fail++}dlLabel()}}));
+  dl=null;dlLabel();toast(fail?'일부를 못 받았어요('+fail+'개). 인터넷 연결을 확인하고 다시 눌러 주세요.':'다운로드 완료! 이제 인터넷 없이도 들을 수 있어요.')}
 function sayTTS(text,sp){
   if(!('speechSynthesis' in window))return Promise.reject({code:'unavailable'});
   if(!goodVs.length)pickVoices();
@@ -224,7 +254,8 @@ function render(){
   const last=step===st.length-1;
   h+=`<div class="done"><div>${S.done[day]?'<b>완료한 날이에요.</b> 언제든 다시 연습할 수 있어요.':last?'<b>마지막 단계예요.</b> 다 했으면 오늘을 완료로 표시하세요.':'<b>순서대로 진행하세요.</b> 듣기 → 따라하기 → 표현 응용'}</div>
     <div class="row">${last?`<button class="btn tg" id="finish">${S.done[day]?'완료 취소':'오늘 완료'}</button>`:`<button class="btn pri" data-step="${step+1}">다음 단계</button>`}</div></div>`;
-  h+=`<p class="note">${hasRec()?'음성은 원어민 AI 목소리(A: Ava, B: Andrew)로 미리 녹음돼 있어요. 듣기에는 인터넷 연결이 필요해요.':'음성은 아이폰의 영어 음성으로 재생돼요. 위 ‘A·B 목소리’에서 바꿀 수 있어요.'} 진도는 이 휴대폰에 저장돼요.</p>`;
+  if(hasRec()){const [t,off]=dlText();h+=`<div class="row dlrow"><button class="btn" id="dl" ${off?'disabled':''}>${t}</button></div>`}
+  h+=`<p class="note">${hasRec()?'음성은 원어민 AI 목소리(A: Ava, B: Andrew)예요. 전체 다운로드를 해 두면 인터넷 없이도 들을 수 있어요. 한 번 들은 문장은 자동으로 저장돼요.':'음성은 아이폰의 영어 음성으로 재생돼요. 위 ‘A·B 목소리’에서 바꿀 수 있어요.'} 진도는 이 휴대폰에 저장돼요.</p>`;
   $('#main').innerHTML=h;
 }
 function viewListen(f){
@@ -274,6 +305,7 @@ $('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.ko){showKo=!showKo;render();return}
   switch(b.id){
     case 'playAll':playAll();break;
+    case 'dl':downloadAll();break;
     case 'stop':hush();toast('멈췄어요');break;
     case 'once':{hush();const x=items()[idx];say(x.en,x.sp).catch(()=>{});break}
     case 'rep3':repeat(3);break;case 'rep5':repeat(5);break;
