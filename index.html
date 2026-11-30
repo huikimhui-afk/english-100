@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>하루 한 대화 100</title>
+<meta name="theme-color" content="#2438d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="한대화100">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, warm and focused
+   IDEA a 20-week wall calendar with stickers + a pocket script card for today's dialogue
+   PICTURE the 20x7 sticker grid (weeks x weekdays) in a cobalt band; today's dialogue as script bubbles
+   COLOUR cobalt ground band, white paper, tangerine stickers/accent, mint for mastered
+   TYPE Outfit (English, display) + Noto Sans KR (Korean, text)
+   LAYOUT laptop: band with title left + grid right, lesson card below full width; phone: title, grid, card stacked */
+:root{color-scheme:light dark;--co:light-dark(#2438d0,#1a2690);--co2:light-dark(#1b2aa3,#121b6b);--bg:light-dark(#ffffff,#0e1124);--paper:light-dark(#f4f5fb,#161a33);--ink:light-dark(#141733,#eef0ff);--mute:light-dark(#5b6080,#a3a8cc);--line:light-dark(#dfe2f0,#2a2f52);--tg:#ff6a3d;--tg2:light-dark(#fff0ea,#3a2118);--mint:light-dark(#12a37a,#3fd3a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+.en{font-family:Outfit,"Noto Sans KR",sans-serif}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{background:var(--co);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+.bandin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:center}
+.bandin.solo{grid-template-columns:minmax(0,1fr)}
+.bandin.solo h1{margin-bottom:14px}
+.vnav{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px;gap:4px;margin-bottom:6px}
+.vnav button{border:0;background:none;color:#fff;font:500 15px "Noto Sans KR",sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:40px}
+.vnav button.on{background:#fff;color:var(--co2)}
+.vnav button:focus-visible{outline:2px solid #ffd2c2}
+#mapInfo{margin-top:16px}
+h1{font:800 clamp(34px,5vw,50px)/1.05 Outfit,"Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.lead{margin:0 0 18px;color:#dfe3ff;max-width:34em}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stat b{display:block;font:700 30px/1 Outfit,sans-serif}
+.stat span{font-size:13px;color:#cfd5ff}
+.grid{display:grid;grid-template-columns:28px repeat(20,minmax(0,1fr));gap:4px}
+.grid .dl{font-size:13px;color:#cfd5ff;display:flex;align-items:center}
+.grid .wl{font:500 13px Outfit,sans-serif;color:#cfd5ff;text-align:center}
+.cell{aspect-ratio:1;border-radius:5px;border:0;background:rgba(255,255,255,.16);cursor:pointer;padding:0}
+.cell.we{background:rgba(255,255,255,.08)}
+.cell.done{background:var(--tg)}
+.cell.cur{outline:2px solid #fff;outline-offset:1px;background:#fff}
+.cell.sel{box-shadow:0 0 0 2px var(--tg) inset}
+.cell:focus-visible{outline:2px solid #ffd2c2}
+.legend{display:flex;gap:16px;margin-top:10px;font-size:13px;color:#cfd5ff;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+main{max-width:1240px;margin:0 auto;padding-block:28px 56px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:14px;color:var(--mute)}
+h2{font:700 clamp(26px,3.4vw,34px)/1.15 "Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:4px 0 0}
+.key{background:var(--tg2);border-radius:10px;padding:10px 14px;font-size:15px}
+.key b{font-family:Outfit,sans-serif;font-size:17px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tab{border:0;background:none;color:var(--mute);font:500 15px "Noto Sans KR",sans-serif;padding:12px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;min-height:44px}
+.tab.on{color:var(--ink);border-color:var(--tg)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--co)}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff}
+.btn.tg{background:var(--tg);border-color:var(--tg);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--mute);padding:9px 14px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.script{display:grid;gap:12px}
+.lessonname{font-weight:700;margin:18px 0 4px;color:var(--co)}
+.bub{max-width:min(620px,88%);padding:12px 16px;border-radius:18px;background:var(--paper);border:1px solid transparent;transition:border-color .2s}
+.bub.B{justify-self:end;background:var(--tg2)}
+.bub.A{border-bottom-left-radius:6px}.bub.B{border-bottom-right-radius:6px}
+.bub.now{border-color:var(--tg)}
+.bub .en{font-size:19px;font-weight:500;line-height:1.35}
+.bub .ko{font-size:14px;color:var(--mute);margin-top:4px}
+.who{font:700 13px Outfit,sans-serif;color:var(--mute);margin-bottom:2px}
+.card{background:var(--paper);border-radius:20px;padding:clamp(20px,4vw,40px);display:grid;gap:14px}
+.card .who{font-size:14px}
+.big{font:500 clamp(26px,4vw,40px)/1.25 Outfit,"Noto Sans KR",sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.big .blank{color:var(--mute)}
+.ko2{font-size:18px;color:var(--mute)}
+.cue{font-size:15px;color:var(--tg);min-height:24px;font-weight:500}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dot.ok{background:var(--mint)}.dot.at{background:var(--tg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.done{background:var(--tg2);border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+.pat{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:10px 14px}
+.pat b{font-size:19px;color:var(--ink)}
+.pat span{font-size:14px;color:var(--mute)}
+.exs{margin:4px 0 0;padding-left:22px;display:grid;gap:6px}
+.exs li{cursor:pointer;color:var(--mute);padding:4px 0}
+.exs li.on{color:var(--ink);font-weight:500}
+.exs li small{display:block;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:28px}
+.empty{padding:40px 0;color:var(--mute)}
+@media(max-width:860px){.bandin{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:600px){.grid{gap:3px;grid-template-columns:22px repeat(20,minmax(0,1fr))}.cell{border-radius:3px}.grid .wl{font-size:0}.grid .wl.s{font-size:11px}.bub{max-width:94%}}
+@media(prefers-reduced-motion:reduce){.bub{transition:none}}
+</style>
+<style>.band{margin-top:0}main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+html{-webkit-text-size-adjust:100%}button{touch-action:manipulation}</style>
+</head><body>
+<header class="band pad">
+  <div class="bandin solo" id="bandin">
+    <div>
+      <h1>하루 한 대화 100</h1>
+      <nav class="vnav" aria-label="화면"><button data-view="study" class="on">오늘 공부</button><button data-view="map">진도표</button></nav>
+      <div id="mapInfo" hidden>
+      <p class="lead">평일엔 새 대화 하나를 통째로 외우고 핵심 표현 2개를 바꿔 말해봐요. 주말엔 그 주를 복습해요. 20주 동안 대화 100개, 응용 문장 600개예요. 칸을 누르면 그날 공부로 가요.</p>
+      <div class="stats">
+        <div class="stat"><b id="sDays">0</b><span>완료한 날 / 140</span></div>
+        <div class="stat"><b id="sLessons">0</b><span>외운 대화 / 100</span></div>
+        <div class="stat"><b id="sWeek">1</b><span>지금 주차</span></div>
+      </div>
+      </div>
+    </div>
+    <div id="mapBox" hidden>
+      <div class="grid" id="grid" aria-label="20주 진도표"></div>
+      <div class="legend"><span><i style="background:var(--tg)"></i>완료</span><span><i style="background:#fff"></i>오늘 할 차례</span><span><i style="background:rgba(255,255,255,.16)"></i>평일 새 대화</span><span><i style="background:rgba(255,255,255,.08)"></i>주말 복습</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="pad" id="main"><div class="empty">레슨을 불러오는 중…</div></main>
+
+<script>
+{
+const DAYS=['월','화','수','목','금','토','일'];
+let showKo=false,L=[],day=0,step=0,hint=0,rate=1,idx=0,stopTok=0;
+let S={done:{},mastered:{},known:{}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const info=d=>{const w=Math.floor(d/7),dw=d%7;return {w,dw,we:dw>4,lessons:dw>4?[0,1,2,3,4].map(i=>L[w*5+i]):[L[w*5+dw]]}};
+const curDay=()=>{for(let d=0;d<140;d++)if(!S.done[d])return d;return 139};
+const lines=d=>info(d).lessons.flatMap(l=>l.lines.map((x,i)=>({sp:x[0],en:x[1],ko:x[2],n:l.n,i})));
+
+/* storage: this phone only */
+function loadLocal(){try{const v=JSON.parse(localStorage.getItem('e100')||'null');if(v)S=Object.assign(S,v)}catch(e){}}
+function save(){try{localStorage.setItem('e100',JSON.stringify(S))}catch(e){}}
+
+/* audio: the phone's English voices (A and B get different voices) */
+let bv=null;
+function pickVoices(){const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
+  const rank=v=>(/premium/i.test(v.name)?0:/enhanced|natural|neural/i.test(v.name)?1:/samantha|ava|zoe|evan|nathan|google|aria|jenny/i.test(v.name)?2:3);
+  vs.sort((a,b)=>rank(a)-rank(b));bv={A:vs[0]||null,B:vs.find(v=>v!==vs[0]&&rank(v)===rank(vs[0]))||vs[1]||vs[0]||null}}
+function say(text,sp){
+  if(!('speechSynthesis' in window))return Promise.reject({code:'unavailable'});
+  if(!bv)pickVoices();
+  return new Promise((res,rej)=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate*0.95;
+    if(bv[sp])u.voice=bv[sp];if(sp==='B'&&bv.A===bv.B)u.pitch=1.25;u.onend=res;u.onerror=rej;speechSynthesis.speak(u)})}
+function hush(){stopTok++;try{speechSynthesis.cancel()}catch(e){}}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const gapFor=t=>Math.max(1800,t.split(' ').length*520/rate);
+function toast(m){const c=$('#cue');if(c)c.textContent=m}
+
+/* grid */
+function drawGrid(){
+  const cur=curDay();let h='<span></span>';
+  for(let w=0;w<20;w++)h+=`<span class="wl ${w%4===0||w===19?'s':''}">${w+1}</span>`;
+  for(let dw=0;dw<7;dw++){h+=`<span class="dl">${DAYS[dw]}</span>`;
+    for(let w=0;w<20;w++){const d=w*7+dw,lab=dw>4?`${w+1}주 ${DAYS[dw]}요일 복습`:`Day ${w*5+dw+1}: ${L[w*5+dw]?L[w*5+dw].title:''}`;
+      h+=`<button class="cell ${dw>4?'we':''} ${S.done[d]?'done':''} ${d===cur&&!S.done[d]?'cur':''} ${d===day?'sel':''}" data-d="${d}" title="${esc(lab)}" aria-label="${esc(lab)}"></button>`}}
+  $('#grid').innerHTML=h;
+  $('#sDays').textContent=Object.keys(S.done).length;
+  $('#sLessons').textContent=Object.keys(S.mastered).length;
+  $('#sWeek').textContent=Math.floor(cur/7)+1;
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;hush();day=+b.dataset.d;const f=info(day);step=0;idx=0;hint=f.dw===5?1:0;setView('study');render();window.scrollTo(0,0)});
+function setView(v){const m=v==='map';$('#mapInfo').hidden=!m;$('#mapBox').hidden=!m;$('#main').hidden=m;$('#bandin').classList.toggle('solo',!m);
+  document.querySelectorAll('.vnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));if(m)hush()}
+document.querySelector('.vnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.view)});
+
+/* views */
+function steps(){const f=info(day);if(f.dw===5)return [['listen','① 다시 듣기'],['shadow','② 따라하기 (첫 글자 힌트)']];if(f.dw===6)return [['listen','① 다시 듣기'],['drill','② 이번 주 표현 응용 복습']];return [['listen','① 전체 듣기'],['shadow','② 문장별 따라하기'],['drill','③ 표현 응용 따라하기']]}
+const drills=d=>info(d).lessons.flatMap(l=>l.drills.flatMap((p,pi)=>p.ex.map((e,ei)=>({en:e[0],ko:e[1],sp:ei%2?'B':'A',pat:p.pat,pko:p.ko,type:p.type,n:l.n,pi,ei,ex:p.ex}))));
+const items=()=>steps()[step][0]==='drill'?drills(day):lines(day);
+function masked(t){if(hint===0)return esc(t);return t.split(' ').map(w=>{const m=w.match(/^([^A-Za-z]*)([A-Za-z])([A-Za-z']*)(.*)$/);if(!m)return esc(w);return esc(m[1]+m[2])+'<span class="blank">'+m[3].replace(/./g,'_')+'</span>'+esc(m[4])}).join(' ')}
+function render(){
+  if(!L.length)return;drawGrid();
+  const f=info(day),st=steps();if(step>=st.length)step=0;const mode=st[step][0];
+  const title=f.we?(f.dw===5?'이번 주 대화 다시 듣고 따라하기':'이번 주 표현 응용 복습'):f.lessons[0].title;
+  const sub=f.we?`${f.w+1}주차 · ${DAYS[f.dw]}요일 복습 · Day ${f.w*5+1}–${f.w*5+5}`:`${f.w+1}주차 · ${DAYS[f.dw]}요일 · Day ${f.lessons[0].n} · ${f.lessons[0].theme}`;
+  let h=`<div class="head"><div><div class="tag">${esc(sub)}</div><h2>${esc(title)}</h2></div>${f.we?'':`<div class="key">오늘의 표현 <b class="en">${esc(f.lessons[0].key[0])}</b> · ${esc(f.lessons[0].key[1])}</div>`}</div>`;
+  h+=`<div class="tabs">${st.map((s,i)=>`<button class="tab ${i===step?'on':''}" data-step="${i}">${s[1]}</button>`).join('')}</div>`;
+  h+=`<div class="tools"><span class="seg" aria-label="속도">${[[0.8,'천천히'],[1,'보통']].map(r=>`<button data-rate="${r[0]}" class="${rate===r[0]?'on':''}">${r[1]}</button>`).join('')}</span>`;
+  h+=`<span class="seg" aria-label="가리기">${['전체 보기','첫 글자만','한국어만'].map((t,i)=>`<button data-hint="${i}" class="${hint===i?'on':''}">${t}</button>`).join('')}</span><button class="btn" data-ko="1" aria-pressed="${showKo}">${showKo?'한국어 숨기기':'한국어 보기'}</button>`;
+  h+=`</div>`;
+  if(mode==='listen')h+=viewListen(f);else if(mode==='shadow')h+=viewShadow();else h+=viewDrill();
+  const last=step===st.length-1;
+  h+=`<div class="done"><div>${S.done[day]?'<b>완료한 날이에요.</b> 언제든 다시 연습할 수 있어요.':last?'<b>마지막 단계예요.</b> 다 했으면 오늘을 완료로 표시하세요.':'<b>순서대로 진행하세요.</b> 듣기 → 따라하기 → 표현 응용'}</div>
+    <div class="row">${last?`<button class="btn tg" id="finish">${S.done[day]?'완료 취소':'오늘 완료'}</button>`:`<button class="btn pri" data-step="${step+1}">다음 단계</button>`}</div></div>`;
+  h+=`<p class="note">음성은 아이폰의 영어 음성으로 재생돼요. 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성에서 영어 고품질 음성을 받으면 더 자연스러워요. 진도는 이 휴대폰에 저장돼요.</p>`;
+  $('#main').innerHTML=h;
+}
+function viewListen(f){
+  let h=`<div class="tools"><button class="btn pri" id="playAll">▶ 대화 전체 듣기</button><button class="btn" id="stop">■ 멈춤</button><span class="cue" id="cue"></span></div><div class="script">`;
+  f.lessons.forEach(l=>{if(f.we)h+=`<div class="lessonname">Day ${l.n} · ${esc(l.title)}</div>`;
+    l.lines.forEach((x,i)=>{h+=`<div class="bub ${x[0]}" id="b${l.n}-${i}" data-n="${l.n}" data-i="${i}"><div class="who">${x[0]}</div><div class="en">${hint===2?'<span class="blank">· · ·</span>':masked(x[1])}</div>${showKo||hint===2?`<div class="ko">${esc(x[2])}</div>`:''}</div>`})});
+  return h+'</div>';
+}
+function viewShadow(){
+  const ls=lines(day);if(idx>=ls.length)idx=0;const x=ls[idx];
+  const known=S.known[x.n+'-'+x.i];
+  return `<div class="card"><div class="dots">${ls.map((y,i)=>`<span class="dot ${i===idx?'at':S.known[y.n+'-'+y.i]?'ok':''}"></span>`).join('')}</div>
+   <div class="who">${x.sp} · ${idx+1}/${ls.length}${info(day).we?` · Day ${x.n}`:''}</div>
+   <div class="big">${hint===2?'<span class="blank">눈을 감고 떠올려 보세요</span>':masked(x.en)}</div>${showKo||hint===2?`<div class="ko2">${esc(x.ko)}</div>`:''}
+   <div class="cue" id="cue"></div>
+   <div class="row"><button class="btn pri" id="once">▶ 듣기</button><button class="btn" id="rep3">↻ 3번 따라하기</button><button class="btn" id="rep5">↻ 5번</button><button class="btn" id="stop">■</button></div>
+   <div class="row"><button class="btn" id="prev" ${idx===0?'disabled':''}>← 이전 문장</button><button class="btn ${known?'':'tg'}" id="know">${known?'✓ 외웠어요':'외웠어요'}</button><button class="btn" id="next" ${idx===ls.length-1?'disabled':''}>다음 문장 →</button></div></div>`;
+}
+function viewDrill(){
+  const ds=drills(day);if(idx>=ds.length)idx=0;const x=ds[idx];const ko=showKo||hint===2;
+  return `<div class="card"><div class="dots">${ds.map((y,i)=>`<span class="dot ${i===idx?'at':i<idx?'ok':''}"></span>`).join('')}</div>
+   <div class="who">표현 ${x.pi+1}/2 · ${esc(x.type)} · 예문 ${x.ei+1}/3${info(day).we?` · Day ${x.n}`:''}</div>
+   <div class="pat"><b class="en">${esc(x.pat)}</b><span>${esc(x.pko)}</span></div>
+   <div class="big">${hint===2?'<span class="blank">눈을 감고 떠올려 보세요</span>':masked(x.en)}</div>${ko?`<div class="ko2">${esc(x.ko)}</div>`:''}
+   <div class="cue" id="cue"></div>
+   <div class="row"><button class="btn pri" id="once">▶ 듣기</button><button class="btn" id="rep3">↻ 3번 따라하기</button><button class="btn" id="rep5">↻ 5번</button><button class="btn" id="stop">■</button></div>
+   <ol class="exs">${x.ex.map((e,i)=>`<li class="${i===x.ei?'on':''}" data-j="${idx-x.ei+i}"><span class="en">${esc(e[0])}</span>${ko?`<small>${esc(e[1])}</small>`:''}</li>`).join('')}</ol>
+   <div class="row"><button class="btn" id="prev" ${idx===0?'disabled':''}>← 이전</button><button class="btn tg" id="next" ${idx===ds.length-1?'disabled':''}>다음 예문 →</button></div></div>`;
+}
+
+/* actions */
+async function playAll(){const t=++stopTok,f=info(day);
+  for(const l of f.lessons)for(let i=0;i<l.lines.length;i++){if(t!==stopTok)return;
+    document.querySelectorAll('.bub').forEach(b=>b.classList.remove('now'));const b=$(`#b${l.n}-${i}`);if(b){b.classList.add('now');b.scrollIntoView({block:'nearest',behavior:'smooth'})}
+    try{await say(l.lines[i][1],l.lines[i][0])}catch(e){return}await wait(350)}
+  document.querySelectorAll('.bub').forEach(b=>b.classList.remove('now'));toast(f.we?'다 들었어요. 이제 따라하기로 넘어가세요.':'한 번 다 들었어요. 이제 문장별로 따라해 보세요.')}
+async function repeat(n){const t=++stopTok,x=items()[idx];
+  for(let k=1;k<=n;k++){if(t!==stopTok)return;toast(`듣기 ${k}/${n}`);try{await say(x.en,x.sp)}catch(e){return}
+    if(t!==stopTok)return;toast(`따라 말해보세요 ${k}/${n}`);await wait(gapFor(x.en))}
+  if(t===stopTok)toast('잘했어요! 외웠으면 ‘외웠어요’를 눌러주세요.')}
+$('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ls=lines(day);
+  if(b.dataset.step!==undefined){hush();step=+b.dataset.step;idx=0;render();return}
+  if(b.dataset.rate){rate=+b.dataset.rate;render();return}
+  if(b.dataset.hint){hint=+b.dataset.hint;render();return}
+  if(b.dataset.ko){showKo=!showKo;render();return}
+  switch(b.id){
+    case 'playAll':playAll();break;
+    case 'stop':hush();toast('멈췄어요');break;
+    case 'once':{hush();const x=items()[idx];say(x.en,x.sp).catch(()=>{});break}
+    case 'rep3':repeat(3);break;case 'rep5':repeat(5);break;
+    case 'prev':hush();idx--;render();break;case 'next':hush();idx++;render();break;
+    case 'know':{const x=ls[idx],k=x.n+'-'+x.i;if(S.known[k])delete S.known[k];else S.known[k]=1;markMastered();save();if(S.known[k]&&idx<ls.length-1)idx++;render();break}
+    case 'finish':{hush();if(S.done[day])delete S.done[day];else S.done[day]=1;save();if(S.done[day]){day=curDay();step=0;idx=0;hint=info(day).dw===5?1:0}render();break}
+  }});
+$('#main').addEventListener('click',e=>{const li=e.target.closest('.exs li');if(li){hush();idx=+li.dataset.j;render();return}const bub=e.target.closest('.bub');if(!bub||e.target.closest('button'))return;const l=L[+bub.dataset.n-1],x=l.lines[+bub.dataset.i];hush();say(x[1],x[0]).catch(()=>{})});
+function markMastered(){L.forEach(l=>{const all=l.lines.every((_,i)=>S.known[l.n+'-'+i]);if(all)S.mastered[l.n]=1;else delete S.mastered[l.n]})}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=pickVoices;
+
+loadLocal();
+fetch('lessons.json').then(r=>r.json()).then(d=>{L=d;day=curDay();const f=info(day);step=0;hint=f.dw===5?1:0;render()})
+  .catch(()=>{$('#main').innerHTML='<div class="empty">레슨 파일을 불러오지 못했어요. 새로고침해 주세요.</div>'});
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
